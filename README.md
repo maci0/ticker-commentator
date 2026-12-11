@@ -1,4 +1,9 @@
-# Ticker Commentator
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo-light.svg" alt="Ticker Commentator" width="480">
+  </picture>
+</h1>
 
 Real-time stock chart commentary with selectable announcer personas. Uses llama.cpp
 GGUF models for commentary + Orpheus token generation, then decodes audio locally

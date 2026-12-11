@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="ticker-commentator icon">
+  <title>ticker-commentator</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13231d"/>
+      <stop offset="100%" stop-color="#09120f"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.38"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="48%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="14" y="14" width="228" height="228" rx="54" fill="url(#tile)"/>
+  <rect x="14" y="14" width="228" height="228" rx="54" fill="url(#glow)"/>
+  <rect x="15.5" y="15.5" width="225" height="225" rx="52.5" fill="none" stroke="url(#rim)" stroke-width="2.5"/>
+  <!-- Candlestick bars -->
+  <g stroke-width="6" stroke-linecap="round">
+    <line x1="70" y1="124" x2="70" y2="188" stroke="#f43f5e"/>
+    <rect x="58" y="140" width="24" height="34" rx="5" fill="#f43f5e"/>
+    <line x1="112" y1="98" x2="112" y2="176" stroke="#10b981"/>
+    <rect x="100" y="112" width="24" height="46" rx="5" fill="#10b981"/>
+    <line x1="154" y1="68" x2="154" y2="154" stroke="#34d399"/>
+    <rect x="142" y="84" width="24" height="52" rx="5" fill="#34d399"/>
+  </g>
+  <!-- Live broadcast sound arcs -->
+  <path d="M184 96 A34 34 0 0 1 184 156" fill="none" stroke="#fbbf24" stroke-width="10" stroke-linecap="round"/>
+  <path d="M202 78 A58 58 0 0 1 202 174" fill="none" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="9" stroke-linecap="round"/>
+
+</svg>
