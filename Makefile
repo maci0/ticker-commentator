@@ -30,18 +30,13 @@ fmt-check:
 
 check: lint fmt-check test
 
-# pip-audit cannot resolve ROCm-local pins (torch==…+rocm7.1, triton-rocm, …)
-# and the editable local package. Audit third-party deps only on Python 3.12.
-# diskcache (via llama-cpp-python) has PYSEC-2026-2447 with no fixed release yet
-# (latest on PyPI is still 5.6.3); re-check when a patch ships.
+# Neither has a fixed release (2026-12-24); each is reported again once one ships:
+# - PYSEC-2026-2447: diskcache (via llama-cpp-python), unsafe pickle loading
+# - CVE-2026-137940: pillow, crash in ImageMath, which this project does not use
 audit:
-	@uv export --no-hashes --format requirements-txt --no-emit-project \
-		| grep -Eiv '^(torch|torchaudio|torchvision|triton)([-=<>! ]|$$)' \
-		| grep -Ev '^-e |^file:' \
-		> /tmp/ticker-commentator-audit-req.txt
-	uv tool run --python 3.12 pip-audit \
-		--ignore-vuln PYSEC-2026-2447 \
-		-r /tmp/ticker-commentator-audit-req.txt
+	uv audit --locked --preview-features audit-command \
+		--ignore-until-fixed PYSEC-2026-2447 \
+		--ignore-until-fixed CVE-2026-137940
 
 # AMD ROCm build — see setup.sh for details
 setup:

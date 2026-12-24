@@ -97,9 +97,5 @@ jobs:
       - name: Set up Python 3.12
         run: uv python install 3.12
 
-      - name: Install pip-audit
-        run: uv tool install pip-audit
-
-      # ROCm torch/triton pins (e.g. torch==…+rocm7.1) are not on PyPI; exclude them.
       - name: Audit dependencies for known vulnerabilities
         run: make audit
