@@ -74,7 +74,7 @@ Copy `.env.example` → `.env`. Full list with comments is in `.env.example`. Co
 
 - First run downloads GGUF models and SNAC weights from Hugging Face (`HF_TOKEN` helps).
 - On ROCm, `./setup.sh` builds llama-cpp-python with HIP; plain `uv sync` is CPU llama.
-- `make audit` scans non-torch deps (ROCm torch pins are not on PyPI for pip-audit).
+- `make audit` checks the locked dependencies for known vulnerabilities.
 
 ## Troubleshooting
 
